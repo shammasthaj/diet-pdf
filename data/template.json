@@ -1,0 +1,36 @@
+{
+  "client": {
+    "name": "Client Full Name",
+    "date": "2026-07-07",
+    "coach_name": "Your Name",
+    "brand_name": "Your Brand Name",
+    "goal": "Fat Loss / Muscle Gain / Maintenance",
+    "plan_duration": "8 Weeks"
+  },
+  "macros": {
+    "calories": 2000,
+    "protein_g": 150,
+    "carbs_g": 200,
+    "fat_g": 60,
+    "fiber_g": 30,
+    "water_l": 3
+  },
+  "meals": [
+    {
+      "name": "Breakfast",
+      "time": "8:00 AM",
+      "items": [
+        {"food": "Food item", "portion": "100g", "calories": 200, "protein": 20, "carbs": 10, "fat": 5}
+      ],
+      "notes": "Optional meal notes"
+    }
+  ],
+  "guidelines": [
+    "Guideline 1",
+    "Guideline 2"
+  ],
+  "supplements": [
+    "Supplement — dosage and timing"
+  ],
+  "disclaimer": "Optional disclaimer text."
+}

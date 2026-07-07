@@ -1,0 +1,89 @@
+{
+  "client": {
+    "name": "Sarah Mitchell",
+    "date": "2026-07-07",
+    "coach_name": "Alex Rivera, CNC",
+    "brand_name": "Elite Nutrition Co.",
+    "goal": "Lean Muscle Gain",
+    "plan_duration": "12 Weeks"
+  },
+  "macros": {
+    "calories": 2400,
+    "protein_g": 190,
+    "carbs_g": 260,
+    "fat_g": 70,
+    "fiber_g": 35,
+    "water_l": 3.5
+  },
+  "meals": [
+    {
+      "name": "Breakfast",
+      "time": "7:00 AM",
+      "items": [
+        {"food": "Rolled Oats", "portion": "80g", "calories": 304, "protein": 11, "carbs": 54, "fat": 5},
+        {"food": "Whey Protein", "portion": "1 scoop", "calories": 120, "protein": 24, "carbs": 3, "fat": 1},
+        {"food": "Blueberries", "portion": "100g", "calories": 57, "protein": 1, "carbs": 14, "fat": 0},
+        {"food": "Almond Butter", "portion": "15g", "calories": 98, "protein": 3, "carbs": 3, "fat": 9}
+      ],
+      "notes": "Prepare oats with water or almond milk. Add protein after cooking."
+    },
+    {
+      "name": "Mid-Morning Snack",
+      "time": "10:00 AM",
+      "items": [
+        {"food": "Greek Yogurt (0%)", "portion": "200g", "calories": 120, "protein": 20, "carbs": 8, "fat": 0},
+        {"food": "Mixed Berries", "portion": "80g", "calories": 40, "protein": 1, "carbs": 10, "fat": 0}
+      ]
+    },
+    {
+      "name": "Lunch",
+      "time": "1:00 PM",
+      "items": [
+        {"food": "Grilled Chicken Breast", "portion": "180g", "calories": 297, "protein": 56, "carbs": 0, "fat": 6},
+        {"food": "Brown Rice", "portion": "150g cooked", "calories": 165, "protein": 4, "carbs": 34, "fat": 1},
+        {"food": "Steamed Broccoli", "portion": "150g", "calories": 51, "protein": 4, "carbs": 10, "fat": 1},
+        {"food": "Olive Oil", "portion": "10ml", "calories": 88, "protein": 0, "carbs": 0, "fat": 10}
+      ]
+    },
+    {
+      "name": "Pre-Workout",
+      "time": "4:30 PM",
+      "items": [
+        {"food": "Banana", "portion": "1 medium", "calories": 105, "protein": 1, "carbs": 27, "fat": 0},
+        {"food": "Rice Cakes", "portion": "2 cakes", "calories": 70, "protein": 1, "carbs": 15, "fat": 0}
+      ],
+      "notes": "Consume 45–60 minutes before training."
+    },
+    {
+      "name": "Post-Workout Dinner",
+      "time": "7:00 PM",
+      "items": [
+        {"food": "Salmon Fillet", "portion": "200g", "calories": 416, "protein": 40, "carbs": 0, "fat": 26},
+        {"food": "Sweet Potato", "portion": "200g", "calories": 172, "protein": 3, "carbs": 40, "fat": 0},
+        {"food": "Asparagus", "portion": "120g", "calories": 24, "protein": 3, "carbs": 4, "fat": 0},
+        {"food": "Avocado", "portion": "50g", "calories": 80, "protein": 1, "carbs": 4, "fat": 7}
+      ]
+    },
+    {
+      "name": "Evening Snack",
+      "time": "9:30 PM",
+      "items": [
+        {"food": "Cottage Cheese", "portion": "150g", "calories": 147, "protein": 18, "carbs": 6, "fat": 5},
+        {"food": "Walnuts", "portion": "15g", "calories": 98, "protein": 2, "carbs": 2, "fat": 10}
+      ]
+    }
+  ],
+  "guidelines": [
+    "Weigh protein sources cooked unless specified otherwise.",
+    "Hit protein target daily — prioritize consistency over perfection.",
+    "Limit added sugars and ultra-processed foods.",
+    "Sleep 7–9 hours nightly for optimal recovery.",
+    "Track progress weekly: weight, measurements, and progress photos."
+  ],
+  "supplements": [
+    "Vitamin D3 — 2000 IU with breakfast",
+    "Omega-3 Fish Oil — 2g EPA/DHA daily",
+    "Creatine Monohydrate — 5g post-workout"
+  ],
+  "disclaimer": "This plan is for educational purposes. Consult your physician before starting any nutrition program."
+}

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#1A1A2E">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Diet PDF">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <title>Diet PDF Studio</title>
+</head>
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div>
+          <h1>Diet PDF Studio</h1>
+          <p>Luxury client plans</p>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" id="btnMenu" aria-label="Menu">☰</button>
+    </header>
+
+    <div class="drawer" id="drawer" hidden>
+      <button type="button" class="drawer-item" data-action="template">Download Excel template</button>
+      <button type="button" class="drawer-item" data-action="sample-xlsx">Download sample Excel</button>
+      <button type="button" class="drawer-item" data-action="import">Import Excel</button>
+      <button type="button" class="drawer-item" data-action="export">Export Excel</button>
+      <button type="button" class="drawer-item gold" data-action="excel-pdf">Excel → PDF (one step)</button>
+      <button type="button" class="drawer-item" data-action="sample">Load sample in form</button>
+      <button type="button" class="drawer-item" data-action="clear">Clear form</button>
+      <div class="drawer-hint" id="phoneHint"></div>
+    </div>
+    <div class="overlay" id="overlay" hidden></div>
+
+    <nav class="step-nav" id="stepNav">
+      <button type="button" class="step active" data-step="0">Client</button>
+      <button type="button" class="step" data-step="1">Macros</button>
+      <button type="button" class="step" data-step="2">Meals</button>
+      <button type="button" class="step" data-step="3">Extra</button>
+    </nav>
+
+    <main class="content" id="content">
+      <!-- Step 0: Client -->
+      <section class="panel active" data-panel="0">
+        <h2>Client & Brand</h2>
+        <p class="hint">Your branding appears on every page of the PDF.</p>
+        <div class="field">
+          <label for="brandName">Brand / Studio Name</label>
+          <input id="brandName" type="text" placeholder="Elite Nutrition Co." autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="clientName">Client Name *</label>
+          <input id="clientName" type="text" placeholder="Sarah Mitchell" required autocomplete="name">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="planDate">Date</label>
+            <input id="planDate" type="date">
+          </div>
+          <div class="field">
+            <label for="planDuration">Duration</label>
+            <input id="planDuration" type="text" placeholder="12 Weeks">
+          </div>
+        </div>
+        <div class="field">
+          <label for="coachName">Coach Name</label>
+          <input id="coachName" type="text" placeholder="Alex Rivera, CNC" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="goal">Goal</label>
+          <input id="goal" type="text" placeholder="Lean Muscle Gain">
+        </div>
+      </section>
+
+      <!-- Step 1: Macros -->
+      <section class="panel" data-panel="1">
+        <h2>Daily Macros</h2>
+        <p class="hint">Targets shown as elegant summary cards in the PDF.</p>
+        <div class="macro-grid">
+          <div class="field">
+            <label for="calories">Calories</label>
+            <input id="calories" type="number" inputmode="numeric" min="0" placeholder="2400">
+          </div>
+          <div class="field">
+            <label for="protein">Protein (g)</label>
+            <input id="protein" type="number" inputmode="decimal" min="0" placeholder="190">
+          </div>
+          <div class="field">
+            <label for="carbs">Carbs (g)</label>
+            <input id="carbs" type="number" inputmode="decimal" min="0" placeholder="260">
+          </div>
+          <div class="field">
+            <label for="fat">Fat (g)</label>
+            <input id="fat" type="number" inputmode="decimal" min="0" placeholder="70">
+          </div>
+          <div class="field">
+            <label for="fiber">Fiber (g)</label>
+            <input id="fiber" type="number" inputmode="decimal" min="0" placeholder="35">
+          </div>
+          <div class="field">
+            <label for="water">Water (L)</label>
+            <input id="water" type="number" inputmode="decimal" min="0" step="0.1" placeholder="3.5">
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 2: Meals -->
+      <section class="panel" data-panel="2">
+        <div class="panel-head">
+          <h2>Meal Plan</h2>
+          <button type="button" class="btn-sm" id="btnAddMeal">+ Meal</button>
+        </div>
+        <p class="hint">Add foods with portions and macros. Totals are calculated automatically.</p>
+        <div id="mealsContainer"></div>
+      </section>
+
+      <!-- Step 3: Extra -->
+      <section class="panel" data-panel="3">
+        <h2>Guidelines & Supplements</h2>
+        <div class="field">
+          <label for="guidelines">Guidelines (one per line)</label>
+          <textarea id="guidelines" rows="5" placeholder="Hit protein target daily..."></textarea>
+        </div>
+        <div class="field">
+          <label for="supplements">Supplements (one per line)</label>
+          <textarea id="supplements" rows="4" placeholder="Vitamin D3 — 2000 IU with breakfast"></textarea>
+        </div>
+        <div class="field">
+          <label for="disclaimer">Disclaimer</label>
+          <textarea id="disclaimer" rows="2" placeholder="Consult your physician..."></textarea>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom-bar">
+      <button type="button" class="btn-secondary" id="btnPrev" disabled>Back</button>
+      <button type="button" class="btn-primary" id="btnNext">Next</button>
+      <button type="button" class="btn-generate" id="btnGenerate" hidden>
+        <span class="btn-label">Generate PDF</span>
+        <span class="spinner" hidden></span>
+      </button>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <input type="file" id="fileImport" accept=".xlsx,.xlsm,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+  <input type="file" id="fileExcelPdf" accept=".xlsx,.xlsm,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+
+  <template id="mealTemplate">
+    <article class="meal-card">
+      <div class="meal-header">
+        <input type="text" class="meal-name" placeholder="Meal name" value="Breakfast">
+        <button type="button" class="icon-btn danger meal-remove" aria-label="Remove meal">×</button>
+      </div>
+      <input type="text" class="meal-time" placeholder="Time (e.g. 7:00 AM)">
+      <div class="food-list"></div>
+      <button type="button" class="btn-sm add-food">+ Food item</button>
+      <input type="text" class="meal-notes" placeholder="Meal notes (optional)">
+    </article>
+  </template>
+
+  <template id="foodTemplate">
+    <div class="food-row">
+      <input type="text" class="food-name" placeholder="Food">
+      <input type="text" class="food-portion" placeholder="Portion">
+      <div class="macro-inputs">
+        <input type="number" class="food-cal" placeholder="Cal" inputmode="numeric" min="0">
+        <input type="number" class="food-p" placeholder="P" inputmode="numeric" min="0">
+        <input type="number" class="food-c" placeholder="C" inputmode="numeric" min="0">
+        <input type="number" class="food-f" placeholder="F" inputmode="numeric" min="0">
+      </div>
+      <button type="button" class="icon-btn danger food-remove" aria-label="Remove food">×</button>
+    </div>
+  </template>
+
+  <script src="/static/js/app.js" defer></script>
+</body>
+</html>
